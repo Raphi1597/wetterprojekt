@@ -20,6 +20,7 @@ try:
     st.metric("🌬️ Luftdruck", f"{wetterdaten['luftdruck']} hPa")
     st.metric("🍃 Windgeschwindigkeit", f"{wetterdaten['wind']} km/h")
     st.metric("🌧️ Regenmenge", f"{wetterdaten['regen']} mm")
+    st.metric("Gefühlte Temperatur", f"{wetterdaten['gefuehlte_temperatur']} °C")
 
 except FileNotFoundError:
     st.error("Die Datei wetterdaten.json wurde nicht gefunden.")
