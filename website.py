@@ -17,8 +17,6 @@ try:
 
     st.metric("Außentemperatur", f"{wetterdaten['aussentemperatur']} °C")
     st.metric("Außen-Luftfeuchtigkeit", f"{wetterdaten['aussen_luftfeuchtigkeit']} %")
-    st.metric("Temperatur", f"{wetterdaten['temperatur']} °C")
-    st.metric("Luftfeuchtigkeit", f"{wetterdaten['luftfeuchtigkeit']} %")
     st.metric("Luftdruck", f"{wetterdaten['luftdruck']} hPa")
     st.metric("Windgeschwindigkeit", f"{wetterdaten['wind']} km/h")
     st.metric("Regenmenge", f"{wetterdaten['regen']} mm")
