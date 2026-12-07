@@ -2,15 +2,27 @@
 import streamlit as st
 import json
 
-st.set_page_config(page_title="Wetterbericht")
+st.set_page_config(
+    page_title="Mein Wetterbericht",
+    page_icon="🌤️",
+    layout="centered"
+)
 
 st.title("🌤️ Mein Wetterbericht")
+st.write("Aktuelle Messwerte meiner Wetterstation")
 
-with open("wetterdaten.json", "r") as datei:
-    wetterdaten = json.load(datei)
+try:
+    with open("wetterdaten.json", "r", encoding="utf-8") as datei:
+        wetterdaten = json.load(datei)
 
-st.metric("🌡️ Temperatur", f"{wetterdaten['temperatur']} °C")
-st.metric("💧 Luftfeuchtigkeit", f"{wetterdaten['luftfeuchtigkeit']} %")
-st.metric("🌬️ Luftdruck", f"{wetterdaten['luftdruck']} hPa")
-st.metric("🍃 Windgeschwindigkeit", f"{wetterdaten['wind']} km/h")
-st.metric("🌧️ Regenmenge", f"{wetterdaten['regen']} mm")
+    st.metric("🌡️ Temperatur", f"{wetterdaten['temperatur']} °C")
+    st.metric("💧 Luftfeuchtigkeit", f"{wetterdaten['luftfeuchtigkeit']} %")
+    st.metric("🌬️ Luftdruck", f"{wetterdaten['luftdruck']} hPa")
+    st.metric("🍃 Windgeschwindigkeit", f"{wetterdaten['wind']} km/h")
+    st.metric("🌧️ Regenmenge", f"{wetterdaten['regen']} mm")
+
+except FileNotFoundError:
+    st.error("Die Datei wetterdaten.json wurde nicht gefunden.")
+
+except (KeyError, json.JSONDecodeError):
+    st.error("Die Wetterdaten sind unvollständig oder fehlerhaft.")
