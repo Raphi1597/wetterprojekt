@@ -19,9 +19,9 @@ try:
     st.metric("Außen-Luftfeuchtigkeit", f"{wetterdaten['aussen_luftfeuchtigkeit']} %")
     st.metric("Luftdruck", f"{wetterdaten['luftdruck']} hPa")
     st.metric("Windgeschwindigkeit", f"{wetterdaten['wind']} km/h")
-    st.metric("Regenmenge", f"{wetterdaten['regen']} mm")
+    st.metric("Regen letzte Stunde", f"{wetterdaten['regen_1h']} mm")
+    st.metric("Regen letzte 24 Stunden", f"{wetterdaten['regen_24h']} mm")
     st.metric("Gefühlte Temperatur", f"{wetterdaten['gefuehlte_temperatur']} °C")
-    st.metric("Messzeit", f"{wetterdaten['Messzeit']} Uhr")
 
 except FileNotFoundError:
     st.error("Die Datei wetterdaten.json wurde nicht gefunden.")
