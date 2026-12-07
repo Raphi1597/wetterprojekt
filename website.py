@@ -5,7 +5,7 @@ import json
 st.set_page_config(
     page_title="Mein Wetterbericht",
     page_icon="🌤️",
-    layout="centered"
+    layout="wide"
 )
 
 st.title("🌤️ Mein Wetterbericht")
