@@ -15,6 +15,8 @@ try:
     with open("wetterdaten.json", "r", encoding="utf-8") as datei:
         wetterdaten = json.load(datei)
 
+    st.metric("Außentemperatur", f"{wetterdaten['aussentemperatur']} °C")
+    st.metric("Außen-Luftfeuchtigkeit", f"{wetterdaten['aussen_luftfeuchtigkeit']} %")
     st.metric("Temperatur", f"{wetterdaten['temperatur']} °C")
     st.metric("Luftfeuchtigkeit", f"{wetterdaten['luftfeuchtigkeit']} %")
     st.metric("Luftdruck", f"{wetterdaten['luftdruck']} hPa")
