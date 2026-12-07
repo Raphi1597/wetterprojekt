@@ -15,11 +15,11 @@ try:
     with open("wetterdaten.json", "r", encoding="utf-8") as datei:
         wetterdaten = json.load(datei)
 
-    st.metric("🌡️ Temperatur", f"{wetterdaten['temperatur']} °C")
-    st.metric("💧 Luftfeuchtigkeit", f"{wetterdaten['luftfeuchtigkeit']} %")
-    st.metric("🌬️ Luftdruck", f"{wetterdaten['luftdruck']} hPa")
-    st.metric("🍃 Windgeschwindigkeit", f"{wetterdaten['wind']} km/h")
-    st.metric("🌧️ Regenmenge", f"{wetterdaten['regen']} mm")
+    st.metric("Temperatur", f"{wetterdaten['temperatur']} °C")
+    st.metric("Luftfeuchtigkeit", f"{wetterdaten['luftfeuchtigkeit']} %")
+    st.metric("Luftdruck", f"{wetterdaten['luftdruck']} hPa")
+    st.metric("Windgeschwindigkeit", f"{wetterdaten['wind']} km/h")
+    st.metric("Regenmenge", f"{wetterdaten['regen']} mm")
     st.metric("Gefühlte Temperatur", f"{wetterdaten['gefuehlte_temperatur']} °C")
 
 except FileNotFoundError:
