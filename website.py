@@ -8,9 +8,9 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("🌤️ Mein Wetterbericht")
+st.title("Wetter Freistadt")
 st.write("Aktuelle Messwerte meiner Wetterstation")
-
+st.write("Die Messdaten der Wetterstation werden in abständen von 10 Minuten aktualisiert")
 try:
     with open("wetterdaten.json", "r", encoding="utf-8") as datei:
         wetterdaten = json.load(datei)
