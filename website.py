@@ -9,8 +9,7 @@ st.set_page_config(
 )
 
 st.title("Wetter Freistadt")
-st.write("Aktuelle Messwerte meiner Wetterstation")
-st.write("Die Messdaten der Wetterstation werden in abständen von 10 Minuten aktualisiert")
+st.write("Die Messdaten der Wetterstation werden in Abständen von 10 Minuten aktualisiert")
 try:
     with open("wetterdaten.json", "r", encoding="utf-8") as datei:
         wetterdaten = json.load(datei)
@@ -19,7 +18,7 @@ try:
     st.metric("Außen-Luftfeuchtigkeit", f"{wetterdaten['aussen_luftfeuchtigkeit']} %")
     st.metric("Luftdruck", f"{wetterdaten['luftdruck']} hPa")
     st.metric("Windgeschwindigkeit", f"{wetterdaten['wind']} km/h")
-    st.metric("Regen letzte Stunde", f"{wetterdaten['regen_1h']} mm")
+    st.metric("Regen letzte Stunde Diese Funktion ist im Winter nicht verfügbar")
     st.metric("Regen letzte 24 Stunden", f"{wetterdaten['regen_24h']} mm")
     st.metric("Gefühlte Temperatur", f"{wetterdaten['gefuehlte_temperatur']} °C")
 
