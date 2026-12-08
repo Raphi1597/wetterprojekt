@@ -14,22 +14,6 @@ try:
     with open("wetterdaten.json", "r", encoding="utf-8") as datei:
         wetterdaten = json.load(datei)
 
-    st.subheader("Aktuelles Wetter")
-
-col1, col2 = st.columns(2)
-
-with col1:
-    st.metric(
-        "Temperatur",
-        f"{wetterdaten['aussentemperatur']} °C"
-    )
-
-with col2:
-    st.metric(
-        "Windgeschwindigkeit",
-        f"{wetterdaten['wind']} km/h"
-    )
-
     st.metric("Außentemperatur", f"{wetterdaten['aussentemperatur']} °C")
     st.metric("Außen-Luftfeuchtigkeit", f"{wetterdaten['aussen_luftfeuchtigkeit']} %")
     st.metric("Luftdruck", f"{wetterdaten['luftdruck']} hPa")
