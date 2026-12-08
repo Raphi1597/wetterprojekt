@@ -18,8 +18,8 @@ try:
     st.metric("Außen-Luftfeuchtigkeit", f"{wetterdaten['aussen_luftfeuchtigkeit']} %")
     st.metric("Luftdruck", f"{wetterdaten['luftdruck']} hPa")
     st.metric("Windgeschwindigkeit", f"{wetterdaten['wind']} km/h")
-    st.write("Regen letzte Stunde: Diese Funktion ist im Winter nicht verfügbar")
-    st.write("Regen letzte 24 Stunden: Diese Funktion ist im Winter nicht verfügbar")
+    st.write("Regen letzte Stunde", f"Diese Funktion ist im Winter nicht verfügbar")
+    st.write("Regen letzte 24 Stunden", f"Diese Funktion ist im Winter nicht verfügbar")
     st.metric("Gefühlte Temperatur", f"{wetterdaten['gefuehlte_temperatur']} °C")
 
 except FileNotFoundError:
