@@ -9,7 +9,7 @@ st.set_page_config(
 )
 
 st.title("Wetter Freistadt")
-st.write("Die Messdaten der Wetterstation werden in Abständen von 10 Minuten aktualisiert")
+st.write("Die Messdaten der Wetterstation werden in Abständen von ca 1 Stunde aktualisiert")
 try:
     with open("wetterdaten.json", "r", encoding="utf-8") as datei:
         wetterdaten = json.load(datei)
