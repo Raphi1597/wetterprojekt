@@ -8,7 +8,7 @@ st.set_page_config(
 )
 
 st.title("Wetter Freistadt")
-st.write("Willkommen bei deinem aktuellen Wetterbericht!")
+st.write("Willkommen bei deinem aktuellen Wetterberichtbericht aus Freistadt!")
 
 with open("wetterdaten.json", "r", encoding="utf-8") as datei:
     wetterdaten = json.load(datei)
