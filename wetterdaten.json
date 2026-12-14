@@ -2,7 +2,7 @@
     "aussentemperatur": 4,
     "aussen_luftfeuchtigkeit": 92,
     "luftdruck": 1024.5,
-    "regen_1h": 0.2,
+    "regen_1h": 0.1,
     "regen_24h": 2.9,
     "wind": 18.0,
     "gefuehlte_temperatur": 0.1
