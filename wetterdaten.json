@@ -1,9 +1,9 @@
 {
-    "aussentemperatur": 3.7,
+    "aussentemperatur": 4.3,
     "aussen_luftfeuchtigkeit": 93,
-    "luftdruck": 1005,
+    "luftdruck": 1004.9,
     "regen_1h": 0,
     "regen_24h": 0.1,
     "wind": 57.6,
-    "gefuehlte_temperatur": -3.5
+    "gefuehlte_temperatur": -2.7
 }
