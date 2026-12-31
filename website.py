@@ -12,7 +12,7 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("🌤️ Wetter Freistadt")
+st.title("Wetter Freistadt")
 st.subheader("Wettervorhersage für heute")
 
 # Aktuelle Messwerte von deiner Netatmo-Station
@@ -79,7 +79,7 @@ try:
     wetter_antwort.raise_for_status()
     wetterdaten = wetter_antwort.json()
 
-    st.header("🌡️ Aktuelles Wetter")
+    st.header("Aktuelles Wetter")
 
     col1, col2 = st.columns(2)
 
@@ -101,7 +101,7 @@ try:
     antwort = requests.get(
         FORECAST_URL,
         params=PARAMS,
-        timeout=15
+        timeout=60
     )
     antwort.raise_for_status()
     daten = antwort.json()
