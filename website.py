@@ -13,7 +13,6 @@ st.set_page_config(
 )
 
 st.title("Wetter Freistadt")
-st.subheader("Wettervorhersage für heute")
 
 NETATMO_URL = (
     "https://raw.githubusercontent.com/"
