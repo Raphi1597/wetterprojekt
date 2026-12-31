@@ -14,7 +14,10 @@ st.write("Willkommen bei deinem aktuellen Wetterbericht aus Freistadt!")
 url = "https://raw.githubusercontent.com/Raphi1597/wetterprojekt/main/wetterdaten.json"
 
 try:
-    antwort = requests.get(url, timeout=15)
+    antwort = requests.get(
+    f"{url}?t={__import__('time').time()}",
+    timeout=15
+)
     antwort.raise_for_status()
     wetterdaten = antwort.json()
 
