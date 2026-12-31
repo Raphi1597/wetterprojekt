@@ -155,7 +155,7 @@ try:
     abschnitte = [
         ("Morgen", 6, 10),
         ("Mittag", 11, 13),
-        ("Nachmittag", 14, 17),
+        ("Nachmittag",14, 17),
         ("Abend", 18, 22)
     ]
 
