@@ -1,6 +1,7 @@
 
 import streamlit as st
 import requests
+import json
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from collections import Counter
@@ -14,15 +15,18 @@ st.set_page_config(
 st.title("🌤️ Wetter Freistadt")
 st.subheader("Wettervorhersage für heute")
 
-# Koordinaten von Freistadt
-LATITUDE = 48.51
-LONGITUDE = 14.50
+# Aktuelle Messwerte von deiner Netatmo-Station
+NETATMO_URL = (
+    "https://raw.githubusercontent.com/"
+    "Raphi1597/wetterprojekt/main/wetterdaten.json"
+)
 
-URL = "https://api.open-meteo.com/v1/forecast"
+# Open-Meteo Vorhersage
+FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 
 PARAMS = {
-    "latitude": LATITUDE,
-    "longitude": LONGITUDE,
+    "latitude": 48.51,
+    "longitude": 14.50,
     "timezone": "Europe/Vienna",
     "forecast_days": 1,
     "daily": [
@@ -39,6 +43,7 @@ PARAMS = {
         "weather_code"
     ]
 }
+
 
 def wetterbeschreibung(code):
     if code == 0:
@@ -65,7 +70,39 @@ def wetterbeschreibung(code):
 
 
 try:
-    antwort = requests.get(URL, params=PARAMS, timeout=15)
+    # Netatmo-Daten laden
+    wetter_antwort = requests.get(
+        NETATMO_URL,
+        params={"t": datetime.now().timestamp()},
+        timeout=15
+    )
+    wetter_antwort.raise_for_status()
+    wetterdaten = wetter_antwort.json()
+
+    st.header("🌡️ Aktuelles Wetter")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.metric(
+            "Aktuelle Außentemperatur",
+            f"{wetterdaten['aussentemperatur']} °C"
+        )
+
+    with col2:
+        st.metric(
+            "Aktuelle Windgeschwindigkeit",
+            f"{wetterdaten['wind']} km/h"
+        )
+
+    st.divider()
+
+    # Vorhersage laden
+    antwort = requests.get(
+        FORECAST_URL,
+        params=PARAMS,
+        timeout=15
+    )
     antwort.raise_for_status()
     daten = antwort.json()
 
@@ -80,9 +117,11 @@ try:
     for i, zeit in enumerate(stunden["time"]):
         zeitpunkt = datetime.fromisoformat(zeit)
 
-        if zeitpunkt.date() == heute_datum and zeitpunkt >= jetzt.replace(
-            minute=0, second=0, microsecond=0
-        ):
+        # Beide Zeitwerte ohne Zeitzoneninfo vergleichen:
+        zeitpunkt = zeitpunkt.replace(tzinfo=None)
+        jetzt_vergleich = jetzt.replace(tzinfo=None, minute=0, second=0, microsecond=0)
+
+        if zeitpunkt.date() == heute_datum and zeitpunkt >= jetzt_vergleich:
             stunden_heute.append({
                 "zeit": zeitpunkt.strftime("%H:%M"),
                 "temperatur": stunden["temperature_2m"][i],
@@ -98,9 +137,9 @@ try:
         heute["weather_code"][0]
     )
 
-    st.markdown("---")
-
-    st.markdown(f"## {symbol} {beschreibung}")
+    st.divider()
+    st.header("🌤️ Heutige Wettervorhersage")
+    st.subheader(f"{symbol} {beschreibung}")
 
     col1, col2, col3 = st.columns(3)
 
@@ -111,18 +150,12 @@ try:
     col1, col2 = st.columns(2)
 
     with col1:
-        st.info(
-            "🌅 Sonnenaufgang: "
-            + heute["sunrise"][0].split("T")[1]
-        )
+        st.info("🌅 Sonnenaufgang: " + heute["sunrise"][0].split("T")[1])
 
     with col2:
-        st.info(
-            "🌇 Sonnenuntergang: "
-            + heute["sunset"][0].split("T")[1]
-        )
+        st.info("🌇 Sonnenuntergang: " + heute["sunset"][0].split("T")[1])
 
-    st.markdown("---")
+    st.divider()
     st.header("🌦️ Der Tag im Überblick")
 
     abschnitte = [
@@ -158,7 +191,7 @@ try:
             else:
                 st.caption("Keine Daten verfügbar")
 
-    st.markdown("---")
+    st.divider()
     st.header("🕒 Stündliche Wettervorhersage")
 
     if stunden_heute:
@@ -180,10 +213,10 @@ try:
             hide_index=True
         )
     else:
-        st.info("Für heute sind keine weiteren Stundenwerte verfügbar.")
+        st.info("Keine weiteren Stundenwerte für heute verfügbar.")
 
-    st.caption("Vorhersagedaten: Open-Meteo · Standort: Freistadt")
+    st.caption("Vorhersage: Open-Meteo | Aktuelle Messwerte: Netatmo")
 
 except Exception as fehler:
-    st.error("Die Wettervorhersage konnte nicht geladen werden.")
+    st.error("Die Wetterdaten konnten nicht geladen werden.")
     st.caption(str(fehler))
