@@ -159,7 +159,7 @@ try:
         ("Abend", 19, 23)
     ]
 
-   spalten = st.columns([1.2, 1.2, 1.5, 1.2])
+    spalten = st.columns([1.2, 1.2, 1.5, 1.2])
 
     for spalte, (name, start, ende) in zip(spalten, abschnitte):
         werte = [
