@@ -1,5 +1,6 @@
+
 import streamlit as st
-import json
+import requests
 
 st.set_page_config(
     page_title="Wetter Freistadt",
@@ -8,15 +9,24 @@ st.set_page_config(
 )
 
 st.title("Wetter Freistadt")
-st.write("Willkommen bei deinem aktuellen Wetterberichtbericht aus Freistadt!")
+st.write("Willkommen bei deinem aktuellen Wetterbericht aus Freistadt!")
 
-with open("wetterdaten.json", "r", encoding="utf-8") as datei:
-    wetterdaten = json.load(datei)
+url = "https://raw.githubusercontent.com/Raphi1597/wetterprojekt/main/wetterdaten.json"
 
-col1, col2 = st.columns(2)
+try:
+    antwort = requests.get(url, timeout=15)
+    antwort.raise_for_status()
+    wetterdaten = antwort.json()
 
-with col1:
-    st.metric("Temperatur", f"{wetterdaten['aussentemperatur']} °C")
+    col1, col2 = st.columns(2)
 
-with col2:
-    st.metric("Windgeschwindigkeit", f"{wetterdaten['wind']} km/h")
+    with col1:
+        st.metric("Temperatur", f"{wetterdaten['aussentemperatur']} °C")
+
+    with col2:
+        st.metric("Windgeschwindigkeit", f"{wetterdaten['wind']} km/h")
+
+except Exception as fehler:
+    st.error("Die Wetterdaten konnten gerade nicht geladen werden.")
+    st.caption(str(fehler))
+
