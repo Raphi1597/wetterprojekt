@@ -155,8 +155,8 @@ try:
     abschnitte = [
         ("Morgen", 6, 10),
         ("Mittag", 11, 13),
-        ("Nachmittag", 14, 22),
-        ("Abend", 23, 26)
+        ("Nachmittag", 14, 18),
+        ("Abend", 19, 23)
     ]
 
     spalten = st.columns(4)
