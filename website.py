@@ -15,13 +15,11 @@ st.set_page_config(
 st.title("Wetter Freistadt")
 st.subheader("Wettervorhersage für heute")
 
-# Aktuelle Messwerte von deiner Netatmo-Station
 NETATMO_URL = (
     "https://raw.githubusercontent.com/"
     "Raphi1597/wetterprojekt/main/wetterdaten.json"
 )
 
-# Open-Meteo Vorhersage
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 
 PARAMS = {
@@ -70,7 +68,6 @@ def wetterbeschreibung(code):
 
 
 try:
-    # Netatmo-Daten laden
     wetter_antwort = requests.get(
         NETATMO_URL,
         params={"t": datetime.now().timestamp()},
@@ -97,7 +94,6 @@ try:
 
     st.divider()
 
-    # Vorhersage laden
     antwort = requests.get(
         FORECAST_URL,
         params=PARAMS,
@@ -117,7 +113,6 @@ try:
     for i, zeit in enumerate(stunden["time"]):
         zeitpunkt = datetime.fromisoformat(zeit)
 
-        # Beide Zeitwerte ohne Zeitzoneninfo vergleichen:
         zeitpunkt = zeitpunkt.replace(tzinfo=None)
         jetzt_vergleich = jetzt.replace(tzinfo=None, minute=0, second=0, microsecond=0)
 
