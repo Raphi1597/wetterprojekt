@@ -72,23 +72,20 @@ try:
         st.header(f"{symbol} {namen[i]} – {datum.strftime('%d.%m.%Y')}")
         st.subheader(beschreibung)
 
-        col1, col2, col3, col4 = st.columns(4)
+        col1, col2, col3, col4 = st.columns([1, 1, 1.3, 1.5])
 
         col1.metric(
             "Höchsttemperatur",
             f"{daten['temperature_2m_max'][i]:.1f} °C"
         )
-
         col2.metric(
             "Tiefsttemperatur",
             f"{daten['temperature_2m_min'][i]:.1f} °C"
         )
-
         col3.metric(
             "Regenwahrscheinlichkeit",
             f"{daten['precipitation_probability_max'][i]} %"
         )
-
         col4.metric(
             "Max. Windgeschwindigkeit",
             f"{daten['wind_speed_10m_max'][i]:.1f} km/h"
