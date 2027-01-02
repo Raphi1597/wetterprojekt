@@ -9,10 +9,6 @@ st.set_page_config(
 )
 
 st.title("🌧️ Regenvorhersage")
-st.write(
-    "Entdecke die Niederschlagsentwicklung für Freistadt, "
-    "Oberösterreich und ganz Österreich."
-)
 
 st.info(
     "Du kannst die Karte zoomen, verschieben und "
